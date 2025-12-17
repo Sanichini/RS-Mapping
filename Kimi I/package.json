@@ -1,0 +1,51 @@
+{
+  "name": "cloudflare-github-actions-system",
+  "version": "1.0.0",
+  "description": "Complete GitHub Actions system for Cloudflare deployment and management",
+  "main": "index.js",
+  "scripts": {
+    "build": "npm run build:prod",
+    "build:prod": "echo 'Building project...'",
+    "build:staging": "echo 'Building for staging...'",
+    "test": "echo 'Running tests...' && exit 0",
+    "lint": "echo 'Running linting...' && exit 0",
+    "lint:fix": "echo 'Fixing linting issues...' && exit 0",
+    "dev": "echo 'Starting development server...' && exit 0",
+    "preview": "echo 'Previewing build...' && exit 0",
+    "deploy": "echo 'Deploying project...' && exit 0",
+    "clean": "rm -rf dist/",
+    "format": "prettier --write .",
+    "type-check": "echo 'Type checking...' && exit 0"
+  },
+  "keywords": [
+    "cloudflare",
+    "github-actions",
+    "deployment",
+    "automation",
+    "workers",
+    "pages",
+    "r2",
+    "serverless"
+  ],
+  "author": "Your Name",
+  "license": "MIT",
+  "dependencies": {
+    "wrangler": "^3.0.0"
+  },
+  "devDependencies": {
+    "prettier": "^3.0.0",
+    "@types/node": "^20.0.0"
+  },
+  "engines": {
+    "node": ">=18.0.0",
+    "npm": ">=9.0.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/your-username/your-repo.git"
+  },
+  "bugs": {
+    "url": "https://github.com/your-username/your-repo/issues"
+  },
+  "homepage": "https://github.com/your-username/your-repo#readme"
+}

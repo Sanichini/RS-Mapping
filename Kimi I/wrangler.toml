@@ -1,0 +1,48 @@
+name = "my-cloudflare-worker"
+main = "src/worker.js"
+compatibility_date = "2024-01-15"
+compatibility_flags = ["nodejs_compat"]
+
+[vars]
+ENVIRONMENT = "production"
+VERSION = "1.0.0"
+
+[build]
+command = ""
+
+[dev]
+port = 8787
+local_protocol = "http"
+
+[env.staging]
+name = "my-cloudflare-worker-staging"
+vars = { ENVIRONMENT = "staging" }
+
+[env.production]
+name = "my-cloudflare-worker-prod"
+vars = { ENVIRONMENT = "production" }
+
+[[r2_buckets]]
+binding = "MY_BUCKET"
+bucket_name = "my-r2-bucket"
+
+[[kv_namespaces]]
+binding = "MY_KV"
+id = "your-kv-namespace-id"
+preview_id = "your-kv-preview-id"
+
+[build.upload]
+format = "modules"
+dir = "./src"
+main = "./worker.js"
+
+[build.upload.rules]
+type = "ESModule"
+globs = ["**/*.js"]
+
+[observability]
+enabled = true
+head_sampling_rate = 1
+
+[limits]
+cpu_ms = 30000

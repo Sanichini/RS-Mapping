@@ -1,0 +1,49 @@
+{
+    "account_id": "your-account-id",
+    "zone_ids": {
+        "example.com": "your-zone-id"
+    },
+    "pages": {
+        "project_name": "my-pages-project",
+        "domains": ["example.com", "www.example.com"]
+    },
+    "workers": {
+        "names": ["my-cloudflare-worker"],
+        "routes": ["example.com/*"]
+    },
+    "r2": {
+        "buckets": ["my-r2-bucket"],
+        "regions": ["auto"]
+    },
+    "kv": {
+        "namespaces": ["my-kv-namespace"]
+    },
+    "dns": {
+        "records": [
+            {
+                "type": "A",
+                "name": "example.com",
+                "content": "192.0.2.1",
+                "ttl": 300
+            },
+            {
+                "type": "CNAME",
+                "name": "www",
+                "content": "example.com",
+                "ttl": 300
+            }
+        ]
+    },
+    "firewall": {
+        "rules": [
+            {
+                "action": "block",
+                "expression": "(cf.threat_score > 14)"
+            },
+            {
+                "action": "challenge",
+                "expression": "(ip.geoip.country eq \"CN\")"
+            }
+        ]
+    }
+}
